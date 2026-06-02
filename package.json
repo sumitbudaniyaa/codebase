@@ -1,0 +1,16 @@
+{
+  "name": "codebase-assistant-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "concurrently --names \"BACKEND,AI,FRONTEND\" --prefix-colors \"cyan,magenta,green\" \"npm run backend\" \"npm run ai\" \"npm run frontend\"",
+    "backend": "cd backend && npm run dev",
+    "ai": "cd ai-service && ./venv/bin/uvicorn main:app --reload --port 8000",
+    "frontend": "cd frontend && npm run dev",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "setup:ai": "cd ai-service && python3 -m venv venv && ./venv/bin/pip install --upgrade pip -q && ./venv/bin/pip install -r requirements.txt"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
